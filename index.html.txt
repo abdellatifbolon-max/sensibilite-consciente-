@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>التوزيع السنوي SVT</title>
+
+<style>
+body {
+    font-family: "Arial";
+    direction: rtl;
+    text-align: center;
+    background: #eef2f7;
+}
+
+h1 {
+    margin-top: 20px;
+}
+
+.container {
+    margin-top: 40px;
+}
+
+button {
+    padding: 12px 25px;
+    margin: 10px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #007BFF;
+    color: white;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #0056b3;
+}
+
+.section {
+    display: none;
+    margin-top: 30px;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    width: 80%;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 15px;
+}
+
+.table th, .table td {
+    border: 1px solid #ccc;
+    padding: 10px;
+}
+
+.table th {
+    background-color: #007BFF;
+    color: white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>📘 التوزيع السنوي - SVT</h1>
+
+<div class="container">
+    <button onclick="showSection('normal')">المدرسة العادية</button>
+    <button onclick="showSection('pioneer')">المدرسة الرائدة</button>
+</div>
+
+<!-- المدرسة العادية -->
+<div id="normal" class="section">
+    <h2>المدرسة العادية</h2>
+
+    <button onclick="showSub('normal1')">الدورة 1</button>
+    <button onclick="showSub('normal2')">الدورة 2</button>
+
+    <div id="normal1" class="section">
+        <h3>الدورة 1 - SVT</h3>
+        <table class="table">
+            <tr><th>الأسبوع</th><th>الدرس</th></tr>
+            <tr><td>1</td><td>التغذية عند الإنسان</td></tr>
+            <tr><td>2</td><td>الهضم والامتصاص</td></tr>
+            <tr><td>3</td><td>الدورة الدموية</td></tr>
+        </table>
+    </div>
+
+    <div id="normal2" class="section">
+        <h3>الدورة 2 - SVT</h3>
+        <table class="table">
+            <tr><th>الأسبوع</th><th>الدرس</th></tr>
+            <tr><td>1</td><td>التنفس عند الإنسان</td></tr>
+            <tr><td>2</td><td>الإخراج</td></tr>
+            <tr><td>3</td><td>الجهاز العصبي</td></tr>
+        </table>
+    </div>
+</div>
+
+<!-- المدرسة الرائدة -->
+<div id="pioneer" class="section">
+    <h2>المدرسة الرائدة</h2>
+
+    <button onclick="showSub('pioneer1')">الدورة 1</button>
+    <button onclick="showSub('pioneer2')">الدورة 2</button>
+
+    <div id="pioneer1" class="section">
+        <h3>الدورة 1 - SVT</h3>
+        <table class="table">
+            <tr><th>الأسبوع</th><th>النشاط</th></tr>
+            <tr><td>1</td><td>وضعية مشكلة + تجربة</td></tr>
+            <tr><td>2</td><td>نشاط تطبيقي</td></tr>
+            <tr><td>3</td><td>تقويم مرحلي</td></tr>
+        </table>
+    </div>
+
+    <div id="pioneer2" class="section">
+        <h3>الدورة 2 - SVT</h3>
+        <table class="table">
+            <tr><th>الأسبوع</th><th>النشاط</th></tr>
+            <tr><td>1</td><td>مشروع صغير</td></tr>
+            <tr><td>2</td><td>تعلم ذاتي</td></tr>
+            <tr><td>3</td><td>تقويم نهائي</td></tr>
+        </table>
+    </div>
+</div>
+
+<script>
+function showSection(id) {
+    document.querySelectorAll('.section').forEach(el => el.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+}
+
+function showSub(id) {
+    document.querySelectorAll('.section .section').forEach(el => el.style.display = 'none');
+    document.getElementById(id).style.display = 'block';
+}
+</script>
+
+</body>
+</html>
